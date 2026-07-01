@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Heart Engine</title>
+    <style>body{font-family:Arial; background:#f4f6f9; padding:20px;} .container{max-width:600px; background:white; margin:auto; padding:30px; border-radius:8px;} input, select{width:100%; padding:10px; margin-bottom:15px;} button{width:100%; padding:10px; background:#3498db; color:white; border:none; cursor:pointer;} .risk-high{background:#fadbd8; padding:15px; margin-top:20px;} .risk-low{background:#d4efdf; padding:15px; margin-top:20px;} .xai-box{background:#fcf3cf; padding:15px; margin-top:20px;}</style>
+</head>
+<body>
+<div class="container">
+    <a href="/">⬅ Back to Dashboard</a>
+    <h2>Heart Disease Engine</h2>
+    <form action="/predict/heart" method="POST">
+        <label>Age</label><input type="text" name="age" value="50">
+        <label>Sex</label><select name="sex"><option value="1">Male</option><option value="0">Female</option></select>
+        <label>Chest Pain Type (0-3)</label><select name="cp"><option value="0">0 - Typical Angina</option><option value="1">1 - Atypical Angina</option><option value="2">2 - Non-anginal Pain</option><option value="3">3 - Asymptomatic</option></select>
+        <label>Resting Blood Pressure</label><input type="text" name="trestbps" value="120">
+        <label>Cholesterol</label><input type="text" name="chol" value="200">
+        <label>Fasting Blood Sugar > 120 mg/dl</label><select name="fbs"><option value="0">False</option><option value="1">True</option></select>
+        <label>Resting ECG (0-2)</label><input type="text" name="restecg" value="1">
+        <label>Max Heart Rate</label><input type="text" name="thalach" value="150">
+        <label>Exercise Induced Angina</label><select name="exang"><option value="0">No</option><option value="1">Yes</option></select>
+        <label>Oldpeak</label><input type="text" name="oldpeak" value="1.0">
+        <label>Slope (0-2)</label><input type="text" name="slope" value="1">
+        <label>Number of Major Vessels (0-4)</label><input type="text" name="ca" value="0">
+        <label>Thal (0-3)</label><input type="text" name="thal" value="2">
+        <button type="submit">Run Diagnostics</button>
+    </form>
+    {% if prediction_text %}<div class="{{ css_class }}">{{ prediction_text }}</div>{% endif %}
+    {% if explainable_ai %}<div class="xai-box"><h4>Explainable AI</h4><ul>{% for factor in explainable_ai %}<li>{{ factor }}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+</body>
+</html>

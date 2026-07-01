@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinical Support Gateway</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #ced4dc; text-align: center; padding: 50px; margin: 0; }
+        .hub-container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 15px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .card { padding: 30px; background: #4c7b9b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 18px; transition: all 0.2s ease; }
+        .card:hover { background: #0461a0; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    </style>
+</head>
+<body>
+    <div class="hub-container">
+        <h1>AI Preventive Healthcare & Decision Support System</h1>
+        <p>Select an engine module below to process clinical data with Explainable Analytics:</p>
+        <div class="grid">
+            <a href="/diabetes" class="card">Diabetes Analyzer Engine</a>
+            <a href="/heart" class="card">Cardiovascular (Heart) Engine</a>
+            <a href="/stroke" class="card">Cerebrovascular (Stroke) Engine</a>
+            <a href="/kidney" class="card">Renal (Kidney Disease) Engine</a>
+            <a href="/history" class="card">View Patient Diagnostic History</a>
+            <a href="/logout" class="card">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

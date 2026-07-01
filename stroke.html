@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stroke Assessment</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 600px; background: white; margin: 20px auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; background-color: #3498db; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .result-box { margin-top: 25px; padding: 15px; border-radius: 4px; text-align: center; font-size: 18px; font-weight: bold; }
+        .risk-high { background-color: #fadbd8; color: #78281f; border: 1px solid #f5b7b1; }
+        .risk-low { background-color: #d4efdf; color: #145a32; border: 1px solid #abebc6; }
+        .xai-box { margin-top: 20px; background-color: #fcf3cf; border: 1px solid #f9e79f; padding: 15px; border-radius: 4px; color: #7d6608; }
+        .back-btn { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">⬅ Back to Dashboard</a>
+    <h2>Cerebrovascular Stroke Engine</h2>
+    <form action="/predict/stroke" method="POST">
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender">
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Age</label><input type="text" name="age" value="55" required></div>
+        <div class="form-group">
+            <label>Hypertension History</label>
+            <select name="hypertension"><option value="0">No</option><option value="1">Yes</option></select>
+        </div>
+        <div class="form-group">
+            <label>Heart Disease History</label>
+            <select name="heart_disease"><option value="0">No</option><option value="1">Yes</option></select>
+        </div>
+        <div class="form-group">
+            <label>Ever Married</label>
+            <select name="ever_married"><option value="1">Yes</option><option value="0">No</option></select>
+        </div>
+        <div class="form-group">
+            <label>Work Type</label>
+            <select name="work_type">
+                <option value="2">Private Sector</option>
+                <option value="3">Self-Employed</option>
+                <option value="0">Government Position</option>
+                <option value="4">Children</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Residence Type</label>
+            <select name="Residence_type"><option value="1">Urban</option><option value="0">Rural</option></select>
+        </div>
+        <div class="form-group"><label>Average Glucose Level</label><input type="text" name="avg_glucose_level" value="95.5" required></div>
+        <div class="form-group"><label>BMI Profile</label><input type="text" name="bmi" value="28.2" required></div>
+        <div class="form-group">
+            <label>Smoking Demographics</label>
+            <select name="smoking_status">
+                <option value="2">Never Smoked</option>
+                <option value="1">Formerly Smoked</option>
+                <option value="3">Active Smoker</option>
+                <option value="0">Unknown</option>
+            </select>
+        </div>
+        <button type="submit">Run Diagnostic Pipeline</button>
+    </form>
+    {% if prediction_text %}<div class="result-box {{ css_class }}">{{ prediction_text }}</div>{% endif %}
+    {% if explainable_ai %}
+        <div class="xai-box">
+            <h4>🔍 Clinical Decision Support (Explainable AI)</h4>
+            <ul>{% for factor in explainable_ai %}<li>{{ factor }}</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

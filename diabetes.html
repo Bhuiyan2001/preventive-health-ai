@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetes Assessment</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 600px; background: white; margin: 20px auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; background-color: #3498db; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #2980b9; }
+        .result-box { margin-top: 25px; padding: 15px; border-radius: 4px; text-align: center; font-size: 18px; font-weight: bold; }
+        .risk-high { background-color: #fadbd8; color: #78281f; border: 1px solid #f5b7b1; }
+        .risk-low { background-color: #d4efdf; color: #145a32; border: 1px solid #abebc6; }
+        .xai-box { margin-top: 20px; background-color: #fcf3cf; border: 1px solid #f9e79f; padding: 15px; border-radius: 4px; color: #7d6608; }
+        .back-btn { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">⬅ Back to Dashboard</a>
+    <h2>Diabetes Analytical Engine</h2>
+    <form action="/predict/diabetes" method="POST">
+        <div class="form-group"><label>Pregnancies</label><input type="text" name="Pregnancies" value="1" required></div>
+        <div class="form-group"><label>Glucose Level (mg/dL)</label><input type="text" name="Glucose" value="120" required></div>
+        <div class="form-group"><label>Blood Pressure (mm/Hg)</label><input type="text" name="BloodPressure" value="70" required></div>
+        <div class="form-group"><label>Skin Thickness (mm)</label><input type="text" name="SkinThickness" value="20" required></div>
+        <div class="form-group"><label>Insulin Level (mu U/ml)</label><input type="text" name="Insulin" value="80" required></div>
+        <div class="form-group"><label>BMI</label><input type="text" name="BMI" value="24.5" required></div>
+        <div class="form-group"><label>Diabetes Pedigree Function</label><input type="text" name="DiabetesPedigreeFunction" value="0.45" required></div>
+        <div class="form-group"><label>Age</label><input type="text" name="Age" value="32" required></div>
+        <button type="submit">Run Diagnostic Pipeline</button>
+    </form>
+    {% if prediction_text %}<div class="result-box {{ css_class }}">{{ prediction_text }}</div>{% endif %}
+    {% if explainable_ai %}
+        <div class="xai-box">
+            <h4>🔍 Clinical Decision Support (Explainable AI)</h4>
+            <ul>{% for factor in explainable_ai %}<li>{{ factor }}</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

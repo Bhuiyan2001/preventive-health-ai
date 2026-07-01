@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinical Gateway - Registration</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #ecf0f1; color: #333; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .logo-area { text-align: center; margin-bottom: 30px; }
+        .logo-area h2 { color: #2c3e50; margin: 0; font-size: 24px; }
+        .logo-area p { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #34495e; font-size: 14px; }
+        input { width: 100%; padding: 12px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: #3498db; outline: none; }
+        button { width: 100%; background-color: #27ae60; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #2ecc71; }
+        .error-msg { color: #e74c3c; background-color: #fadbd8; padding: 10px; border-radius: 4px; text-align: center; font-size: 14px; margin-bottom: 20px; border: 1px solid #f5b7b1; }
+        .link-area { text-align: center; margin-top: 20px; font-size: 14px; }
+        .link-area a { color: #3498db; text-decoration: none; font-weight: bold; }
+        .link-area a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="logo-area">
+        <h2>Provider Registration</h2>
+        <p>Request Access to AI Diagnostic System</p>
+    </div>
+
+    {% if error %}
+        <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form action="/signup" method="POST">
+        <div class="form-group">
+            <label>Choose a Provider ID (Username)</label>
+            <input type="text" name="username" placeholder="e.g. dr_smith" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Create Security Credential (Password)</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit">Register Provider Account</button>
+    </form>
+
+    <div class="link-area">
+        Already registered? <a href="/login">Return to Login</a>
+    </div>
+</div>
+
+</body>
+</html>

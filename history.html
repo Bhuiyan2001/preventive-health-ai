@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinical History Log</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f8f9fa; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ecf0f1; padding-bottom: 20px; margin-bottom: 20px; }
+        h1 { color: #2c3e50; margin: 0; font-size: 24px; }
+        .nav-btn { background-color: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; }
+        .nav-btn:hover { background-color: #2980b9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #2c3e50; color: white; font-weight: bold; }
+        tr:hover { background-color: #f1f2f6; }
+        .risk-High { color: #e74c3c; font-weight: bold; }
+        .risk-Normal { color: #27ae60; font-weight: bold; }
+        .empty-state { text-align: center; padding: 50px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Diagnostic History Log - Dr. {{ provider_name }}</h1>
+        <a href="/" class="nav-btn">← Back to Dashboard</a>
+    </div>
+
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Engine</th>
+                    <th>Clinical Result</th>
+                    <th>Key XAI Drivers</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records|reverse %}
+                <tr>
+                    <td>{{ record.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td><strong>{{ record.disease_type }}</strong></td>
+                    <td class="{% if 'High' in record.prediction_result %}risk-High{% else %}risk-Normal{% endif %}">
+                        {{ record.prediction_result }}
+                    </td>
+                    <td style="font-size: 13px;">{{ record.clinical_factors }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <h3>No Records Found</h3>
+            <p>You have not run any diagnostics yet. Run a prediction to see it logged here.</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
